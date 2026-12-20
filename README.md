@@ -21,7 +21,7 @@ Two runs can look similar at the end even if they took different paths. BlackBox
 
 To inspect a recorded AI response, open a Meter recording and try **Next non-top**. It jumps to a moment when the model picked a piece of text that ranked below its first choice.
 
-**Explore the guides** · [R¹² Simulator](https://github.com/donaldtuttle/R12-app#readme) · [BlackBox](https://github.com/donaldtuttle/BlackBox-app#readme) · [AI Meter](https://github.com/donaldtuttle/R12-app/tree/main/meter#readme)
+**Explore the guides** · [R¹² Simulator](https://github.com/donaldtuttle/R12-app#readme) · [BlackBox](https://github.com/donaldtuttle/BlackBox-app#readme) · [AI Meter](https://github.com/donaldtuttle/AI-Meter-app#readme)
 
 ## Open your experiment in R¹²
 
