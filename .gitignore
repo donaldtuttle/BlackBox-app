@@ -1,0 +1,13 @@
+# Test-only build and generated archives
+/Synthetic-Only.html
+*.zip
+__pycache__/
+
+# Keep local recordings, audits and live results out of the public app
+*.json
+*.jsonl
+*.csv
+!fixtures/synthetic-ledger.csv
+/recordings/
+/runs/
+/results/

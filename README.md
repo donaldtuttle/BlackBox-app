@@ -23,6 +23,20 @@ To inspect a recorded AI response, open a Meter recording and try **Next non-top
 
 **Explore the guides** · [R¹² Simulator](https://github.com/donaldtuttle/R12-app#readme) · [BlackBox](https://github.com/donaldtuttle/BlackBox-app#readme) · [AI Meter](https://github.com/donaldtuttle/AI-Meter-app#readme)
 
+## Local Observatory
+
+[Open Local Observatory](https://donaldtuttle.github.io/BlackBox-app/#observatory) to compare forecasts with the next ten ticks of a simulation. This mode reads Local Observatory files separately from R¹² traces.
+
+1. Choose **Open ZIP or CSV**. Use an original L3-VAL-01 or L3-VAL-02 results ZIP, or a VAL-01 scoring CSV. To try it without a model, [download the synthetic ledger](https://github.com/donaldtuttle/BlackBox-app/raw/refs/heads/main/fixtures/synthetic-ledger.csv).
+2. Select a seed and use the arrow keys to move one forecast at a time. Look for a check mark beside each correct regime prediction. In the sample, choose **All complete** to see Observer A score 98 of 196 on invented data.
+3. Choose **R¹² & traces** to return. Switching modes pauses playback and stops folder monitoring.
+
+**Watch folder** reads one run folder containing `manifest.json` in desktop Chrome or Edge. It checks for new calls every two seconds. Choose **Disconnect** to keep the last view. Watching a folder only reads data. It cannot launch an experiment.
+
+The reader checks ZIP file hashes and the supported protocol versions. CSV ledgers have no integrity manifest. A dash marks an unavailable value. **P_Conf** comes from the observer. **Confidence** in the table comes from the model response. Only complete windows count toward accuracy. VAL-01 excludes exploratory seed 0 by default. In VAL-02, C is a deterministic rule. The primary comparison requires a finished, verified archive with all 196 windows. Live and partial views are provisional.
+
+Files are processed locally. Keep real results, ledgers and prompts private. L3-VAL-02B uses a different protocol and is outside this reader’s supported formats.
+
 ## Open your experiment in R¹²
 
 In BlackBox, choose **Open R¹² app** on a native simulation. The simulator opens at the selected step with the full run available on the timeline. The suite asks before replacing an existing simulator view. Standalone BlackBox opens a new tab.
@@ -53,3 +67,23 @@ Meter replay is read-only. It makes no model calls. For multi-run R12-local file
 To work offline, [download the HTML file](https://github.com/donaldtuttle/BlackBox-app/raw/refs/heads/main/index.html) and open it in a desktop browser. If the file opens as text, use **Download raw file** from [index.html](./index.html) and keep the .html extension.
 
 BlackBox 0.8 uses the unmodified [qoft-calculus reference implementation](https://github.com/donaldtuttle/qoft-calculus/tree/0f440d8d45ea078c61f2fe06ee0a6b9b0f2646bd) under [MPL 2.0](https://github.com/donaldtuttle/qoft-calculus/blob/0f440d8d45ea078c61f2fe06ee0a6b9b0f2646bd). The HTML includes the dependency notices.
+
+## Rebuild and test
+
+`base.html` is the unmodified compiled release. Do not edit it by hand. `obs/` is the Observatory addition. Run the build from this directory.
+
+```text
+python3 build.py
+```
+
+That writes `index.html` and refreshes the script hash in the content-security policy. `connect-src` stays `none`.
+
+`generate.py` builds invented fixtures and a test-only page. Do not publish `Synthetic-Only.html`. It uses mock protocol pins so the interface can be tested. A synthetic pass flag is not an experimental result.
+
+```text
+python3 generate.py
+node test.cjs
+node r12.cjs
+```
+
+See [REGRESSION.md](./REGRESSION.md) for the checks that were actually run.
