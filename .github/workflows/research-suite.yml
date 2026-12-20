@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: donaldtuttle/state-dynamics-engine
-          ref: df19ef798bb15dc2bfb53c63c3f84cdade2bdaeb
+          ref: 8d907d18d03b3454172431f10e7050994970cf16
           path: state-dynamics-engine
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
@@ -65,3 +65,7 @@ jobs:
         run: |
           node R12-app/checks/golden.cjs R12-app/suite.html state-dynamics-engine/apps/simulator/dist "$BROWSER"
           node R12-app/checks/meter.cjs R12-app/suite.html "$BROWSER"
+      - name: Keep Batch manifests separate from recordings in both pickers
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: NODE_PATH="$GITHUB_WORKSPACE/R12-app/checks/node_modules" node BlackBox-app/v2/batch-guard.cjs "$BROWSER"

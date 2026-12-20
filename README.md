@@ -65,6 +65,12 @@ BlackBox processes your selected files locally. Save your work before leaving th
 
 An exact replay describes the original session. A fork is an experimental change to a running simulation. BlackBox distinguishes values from the recording from those reconstructed by replay.
 
+## Audit and replay
+
+Matching state hashes alone cannot establish exact replay. R¹² v1 and [State Dynamics v2](https://github.com/donaldtuttle/state-dynamics-engine/blob/main/docs/TRACE_FORMAT.md#state-hash) use `toFixed(6)` to format the 12 latent coordinates, coherence and either `fluxEnergy` (v1) or `inputStrength` (v2) for each 32-bit FNV-1a state hash. Small numerical differences can disappear in that formatting.
+
+The session JSON retains the original numerical values. For an audit, check the full replay result. BlackBox reconstructs the run from its seed, configuration and input schedule, then compares the recorded fields and hashes. The six decimal places set no tolerance for those comparisons.
+
 ## Inspect AI Meter tokens
 
 Choose **Load** and open an R12-local or BlackBox-Meter JSON file. On a phone, choose **Scope**. The **Token Inspector** appears above the charts for recordings with token data.

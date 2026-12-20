@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4GuyXdDnSy2zAHTZW88UctNrA4bJQUqjCeefkGm0gaI=' 'sha256-0QEcgIA0+ssqzsF1d3Q4GHLukO3JEqr31pNZ8tGnST0='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PnE/4aux103RMrvN62Rkzn1ccuhIVMmpg2o2sezl5X8=' 'sha256-0QEcgIA0+ssqzsF1d3Q4GHLukO3JEqr31pNZ8tGnST0='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#07080a">
     <meta name="description" content="Replay R¹² or State Dynamics Lab sessions, compare forks and inspect trace or Observatory files locally.">
@@ -3503,6 +3503,9 @@ async function readLocal(file, forward, selected) {
     catch {
       if (forward && selected === undefined && !raw.includes('state-dynamics-session/')) return forward()
       throw Error('Could not read Lab JSON. Choose a complete v2 export.')
+    }
+    if (data?.schemaVersion === 'research-batch/v1') {
+      throw Error('This is a batch manifest. Open Batch in State Dynamics Lab or Recall comparison. For a private run, select the matching original file first. Then choose Load manifest.')
     }
     if (forward && selected === undefined && !labShape(data)) return forward()
     const replay = SDV2.replay(data)
