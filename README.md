@@ -2,6 +2,8 @@
 
 **[Open BlackBox](https://donaldtuttle.github.io/BlackBox-app/)** · [Open all three apps](https://donaldtuttle.github.io/R12-app/suite.html)
 
+**[Download R12 Live Recorder for Windows](https://github.com/donaldtuttle/R12-app/raw/refs/heads/main/downloads/R12-Live-Recorder-2.1-Windows.zip)** · [Setup and first experiment](https://github.com/donaldtuttle/R12-app/tree/main/recorder#readme)
+
 ## What it is
 
 BlackBox lets you replay a recording one step at a time. With an R¹² simulation, you can pause at a step and try a different input. BlackBox keeps the original run alongside the changed version so you can compare them. It calls this split a *fork*.
