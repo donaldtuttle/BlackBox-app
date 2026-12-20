@@ -39,9 +39,9 @@
 #ob th:first-child,#ob td:first-child{text-align:left}
 #ob .meter{height:3px;background:var(--color-line,#323b37);margin-top:4px}
 #ob .meter i{display:block;height:3px;background:var(--color-accent,#97d9b6)}
-@media(max-width:640px){#obnav span{display:none}#obnav{padding:0 4px}#obnav button{flex:1}#ob section{padding:12px}#ob main{padding-top:14px;width:min(1180px,92%)}}
+@media(max-width:640px){#obnav span{display:none}#obnav{padding:0 4px}#obnav button{flex:1;min-width:0;padding:0 3px;font-size:11px;line-height:1.25;letter-spacing:0}#ob section{padding:12px}#ob main{padding-top:14px;width:min(1180px,92%)}}
 </style>
-<nav id="obnav" aria-label="BlackBox mode"><button type="button" id="oborig" aria-pressed="true">R¹² & traces</button><button type="button" id="obmode" aria-pressed="false">Local Observatory</button><span>LOCAL · OFFLINE</span></nav>
+<nav id="obnav" aria-label="BlackBox mode"><button type="button" id="oborig" aria-pressed="true">R¹² & traces</button><button type="button" id="sdmode" aria-pressed="false">State Dynamics</button><button type="button" id="obmode" aria-pressed="false">Local Observatory</button><span>LOCAL · OFFLINE</span></nav>
 <div id="ob" hidden>
 <main>
 <div class="row space"><div><small>BLACKBOX &nbsp; / &nbsp; LAYER 3</small><h1>Local Observatory</h1></div>

@@ -1,0 +1,184 @@
+<style>
+#sd[hidden],#sd [hidden]{display:none!important}
+#sd{min-width:0;min-height:0;height:100%;overflow:auto;overflow-wrap:anywhere;background:#0a0b0d;color:#ecece8;color-scheme:dark;font-family:var(--font-sans,"IBM Plex Sans",system-ui,sans-serif)}
+#sdloaded{--gold:#e8d59a;--fork:#94d8c9;--soft:#b1b4bb;--line:#313239;--mono:var(--font-mono,"IBM Plex Mono",ui-monospace,monospace);width:min(1380px,96%);margin:auto;padding:20px 0 36px;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+#sdloaded *{box-sizing:border-box;min-width:0}
+#sdloaded h1,#sdloaded h2{margin:0;line-height:1.15;font-weight:600;letter-spacing:-.025em}
+#sdloaded h1{font-size:clamp(22px,3vw,28px)}
+#sdloaded h2{font-size:17px}
+#sdloaded .srow,#sdloaded .sbetween{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#sdloaded .sbetween{justify-content:space-between}
+#sdloaded .sgold{color:var(--gold)}
+#sdloaded .sfork{color:var(--fork)}
+#sdloaded small,#sdloaded .skicker,#sdloaded output{font:12px/1.5 var(--mono);color:var(--soft)}
+#sdloaded .skicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+#sdloaded .sbadge{color:var(--gold);font:500 11px/1.4 var(--mono);padding:3px 7px;border:1px solid #74694d;border-radius:3px;letter-spacing:.06em}
+#sdloaded small{display:block}
+#sdloaded button,#sdloaded select{max-width:100%;border:1px solid #42434a;background:#17181d;color:#ecece8;min-height:38px;font:500 13px/1.2 var(--font-sans,"IBM Plex Sans",system-ui,sans-serif);border-radius:5px;padding:6px 12px;cursor:pointer}
+#sdloaded :is(button,select):hover:enabled{border-color:var(--gold);color:var(--gold)}
+#sdloaded :disabled{opacity:.45;cursor:default}
+#sdloaded :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#sdloaded .smain,#sdloaded .smain:hover:enabled{color:#101010;background:var(--gold);border-color:var(--gold);font-weight:600}
+#sdloaded .smain:hover:enabled{background:#f6e7bb}
+#sdloaded .sline{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+#sdloaded .ssplit{display:grid;gap:14px;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);align-items:start;margin-top:14px}
+#sdloaded .scard{border:1px solid var(--line);border-radius:9px;background:#121318;padding:16px}
+#sdloaded #sdidentity{padding-top:6px}
+#sdloaded #sdnotice:empty{display:none}
+#sdloaded #sdnotice{margin-top:8px;color:var(--gold)}
+#sdloaded #sdplot{display:block;width:100%;height:192px;cursor:crosshair;touch-action:pan-y;user-select:none}
+#sdloaded #sdcompass{display:block;width:100%;height:238px}
+#sdloaded .slegend{gap:14px;font:12px/1.45 var(--mono);color:var(--soft);margin:10px 0 4px}
+#sdloaded .slegend span{display:inline-flex;align-items:center;gap:6px}
+#sdloaded .slegend span:before{content:"";display:block;width:16px;border-top:2px solid currentColor}
+#sdloaded .slegend .sfork:before{border-top-style:dashed}
+#sdloaded .slegend #sdmarkers:before{width:7px;height:7px;border:0;background:var(--gold);transform:rotate(45deg)}
+#sdloaded #sdseek{width:100%;height:28px;display:block;margin:0;accent-color:var(--gold);cursor:pointer}
+#sdloaded #sdplay{min-width:74px}
+#sdloaded .stransport{padding:4px 0 0}
+#sdloaded .stransport .srow{gap:5px}
+#sdloaded #sdpos{font-size:14px;color:var(--gold)}
+#sdloaded .smetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:14px}
+#sdloaded .smetrics>div{background:#0e0f12;padding:10px 12px}
+#sdloaded dt{font-size:12px;color:var(--soft);line-height:1.35}
+#sdloaded dd{margin:4px 0 0;font:500 16px/1.35 var(--mono)}
+#sdloaded .smetrics dd .sfork{display:block;margin-top:2px;font-size:13px}
+#sdloaded .saxis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 12px}
+#sdloaded .saxis>div{display:grid;align-items:baseline;gap:2px;grid-template-columns:auto 1fr;background:#0e0f12;padding:7px 8px;border-radius:4px}
+#sdloaded .saxis dd{font-size:14px;text-align:right;margin:0;letter-spacing:-.02em}
+#sdloaded .saxis dt{font:11px var(--mono)}
+#sdloaded .saxis span{display:block}
+#sdloaded #sdevent,#sdloaded #sdforkEvent{margin-top:8px;font:12px/1.6 var(--mono)}
+#sdloaded #sdevent:empty,#sdloaded #sdforkEvent:empty{display:none}
+#sdloaded #sdcompare{color:var(--fork)}
+#sdloaded #sdchange{flex:auto}
+#sdloaded #sdforkInfo{margin-top:10px}
+#sdloaded details{margin-top:14px}
+#sdloaded summary{cursor:pointer;font-weight:500;line-height:1.6}
+#sdloaded #sdconfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:10px;margin:12px 0}
+#sdloaded #sdconfig dd{font-size:13px}
+#sdloaded #sdchecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px;padding-top:8px}
+#sdloaded #sdchecks li{list-style:none;font:12px/1.5 var(--mono)}
+#sdloaded #sdchecks span{color:var(--fork)}
+@media(max-width:970px){
+ #sdloaded .ssplit{grid-template-columns:1fr}
+ #sdloaded #sdprofile{display:grid;grid-template-columns:1fr 1.35fr;align-items:center;gap:10px}
+}
+@media(pointer:coarse),(max-width:640px){
+ #sdloaded button,#sdloaded select{min-height:44px}
+ #sdloaded #sdseek{height:40px}
+}
+@media(max-width:640px){
+ #sdloaded{width:94%;padding:14px 0 24px}
+ #sdloaded .scard{padding:12px}
+ #sdloaded .ssplit{gap:12px;margin-top:12px}
+ #sdloaded .srow,#sdloaded .sbetween{gap:6px}
+ #sdloaded button,#sdloaded select{padding:6px 9px}
+ #sdloaded #sdactions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ #sdloaded #sdplot{height:154px}
+ #sdloaded #sdprofile{display:block}
+ #sdloaded .smetrics{grid-template-columns:1fr 1fr}
+ #sdloaded .smetrics>div{padding:8px}
+ #sdloaded .saxis>div{padding:7px 5px}
+ #sdloaded .saxis dd{font-size:13px}
+ #sdloaded .slegend{gap:8px;font-size:11px}
+ #sdloaded .stransport .srow{flex:1 1 100%}
+ #sdloaded .stransport button,#sdloaded .stransport select{flex:1}
+ #sdloaded .stransport #sdjump{flex:1 1 100%}
+ #sdloaded #sdpos{font-size:13px}
+ #sdloaded .sbadge{font-size:10px}
+}
+@media(max-width:360px){#sdloaded .saxis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div id="sd" hidden>
+<main id="sdloaded" hidden aria-label="State Dynamics inspection">
+  <header class="sbetween">
+    <div>
+      <div class="srow"><h1>State Dynamics</h1><span class="sbadge" id="sdverdict"></span></div>
+      <small id="sdidentity"></small>
+    </div>
+    <div id="sdactions" class="srow">
+      <button id="sdoriginal" type="button">Original JSON</button>
+      <button id="sdanalysis" type="button">Analysis JSON</button>
+      <button id="sdopen" type="button">Open file</button>
+      <button id="sdclose" type="button">Close</button>
+    </div>
+  </header>
+  <p id="sdnotice" role="status"></p>
+  <div class="ssplit">
+    <section class="scard" aria-label="Timeline and measurements">
+      <div class="sbetween">
+        <div><h2>Timeline</h2><output id="sdpos"></output></div>
+        <select id="sdmetric" aria-label="Timeline metric">
+          <option value="coherenceScore">Coherence</option>
+          <option value="updateMagnitude">Update magnitude</option>
+          <option value="smoothingConfidence">Smoothing confidence</option>
+          <option value="inputStrength">Input strength</option>
+          <option value="drift">Drift</option>
+          <option value="entropy">Entropy</option>
+        </select>
+      </div>
+      <div id="sdhistory">
+        <div class="srow slegend"><span class="sgold">Original</span><span id="sdforkKey" class="sfork" hidden>Fork</span><span id="sdmarkers"></span></div>
+        <canvas id="sdplot" role="img" aria-label="Timeline of recorded measurements"></canvas>
+        <input id="sdseek" type="range" min="0" step="1" aria-label="State Dynamics step">
+        <div class="sbetween stransport">
+          <div class="srow">
+            <button type="button" id="sdprev" aria-label="Previous step">&#8592;</button>
+            <button type="button" id="sdplay" class="smain">Play</button>
+            <button type="button" id="sdnext" aria-label="Next step">&#8594;</button>
+            <select id="sdspeed" aria-label="State Dynamics playback speed"><option value="500">2 Hz</option><option value="200" selected>5 Hz</option><option value="100">10 Hz</option><option value="50">20 Hz</option></select>
+          </div>
+          <button type="button" id="sdjump">Next projection</button>
+        </div>
+      </div>
+      <dl id="sdvalues" class="smetrics"></dl>
+      <div id="sdevent" class="sgold"></div>
+      <div id="sdforkEvent" class="sfork"></div>
+      <div id="sdtools" class="sline">
+        <div class="sbetween">
+          <h2>Compare paths</h2>
+          <button type="button" id="sdcompare">Compare memory</button>
+        </div>
+        <small id="sdhint"></small>
+        <div class="srow" style="margin-top:10px">
+          <select id="sdchange" aria-label="Change after selected step">
+            <option value="memory">Toggle recall</option>
+            <option value="basin">Input &#8594; basin</option>
+            <option value="align">Input &#8594; align</option>
+            <option value="disrupt">Input &#8594; disrupt</option>
+            <option value="quiet">Input &#8594; quiet</option>
+            <option value="periodic">Input &#8594; periodic</option>
+          </select>
+          <button type="button" id="sdfork">Fork here</button>
+        </div>
+        <div id="sdforkInfo" hidden>
+          <small id="sdsummary" role="status"></small>
+          <div class="srow" style="margin-top:8px">
+            <button type="button" id="sdfirst">First difference</button>
+            <button type="button" id="sdfirstEvent">Projection difference</button>
+            <button type="button" id="sdclear">Clear comparison</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="scard" aria-label="Reconstructed state">
+      <div class="sbetween"><h2>State vector</h2><span id="sdvectorTag" class="skicker"></span></div>
+      <div id="sdprofile">
+        <canvas id="sdcompass" role="img" aria-label="Twelve state coordinates"></canvas>
+        <dl id="sdaxes" class="saxis"></dl>
+      </div>
+      <small id="sdorigin"></small>
+      <small class="sline" id="sdhash"></small>
+      <small id="sdforkHash" hidden></small>
+    </section>
+  </div>
+  <details class="scard" id="sdinfo">
+    <summary id="sdcheckTitle">Session and replay checks</summary>
+    <dl id="sdconfig"></dl>
+    <small id="sdsource"></small>
+    <ul id="sdchecks" class="sline"></ul>
+  </details>
+  <small style="margin-top:12px">Step 0 produces Lab tick 1. Projections are marked with diamonds. Space plays or pauses. The arrow keys move one step. Files stay local.</small>
+</main>
+</div>

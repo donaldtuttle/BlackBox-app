@@ -23,6 +23,20 @@ To inspect a recorded AI response, open a Meter recording and try **Next non-top
 
 **Explore the guides** · [R¹² Simulator](https://github.com/donaldtuttle/R12-app#readme) · [BlackBox](https://github.com/donaldtuttle/BlackBox-app#readme) · [AI Meter](https://github.com/donaldtuttle/AI-Meter-app#readme)
 
+## State Dynamics Lab
+
+[State Dynamics Lab](https://donaldtuttle.github.io/state-dynamics-engine/simulator/) runs the simulation. [BlackBox](https://donaldtuttle.github.io/BlackBox-app/#state-dynamics) lets you examine a run. In the Lab, choose **Inspect in BlackBox** at a recorded tick. BlackBox opens on the corresponding step with the whole original run available. You can also choose **Export trace JSON** in the Lab, then **Load** or **State Dynamics** → **Open Lab JSON** in BlackBox.
+
+**Try it without a file**
+
+1. Open **State Dynamics** and choose **Try 96-step demo**. The gold line shows the original run. Three diamonds mark projections at steps 30, 66 and 74. Use **Next projection** to visit each one.
+2. Choose **Compare memory** and then **First difference**. At step 13 (Lab tick 14), the replay with recall off first takes a different path. **Projection difference** jumps to step 30.
+3. Choose a change and **Fork here** to apply it after the selected step. Both paths keep the recorded pulses. **Original JSON** saves the unchanged input. **Analysis JSON** saves the selected point, check results and comparison details. To replay later, reopen the original file.
+
+The [R¹² Simulator](https://donaldtuttle.github.io/R12-app/) uses `qoft-simulator-session/v1`. The Lab uses `state-dynamics-session/v2`. Both describe twelve coordinates. Each has its own field names, state identifiers and replay checks. Use **R¹² & traces** for the original R¹² workflow.
+
+**Exact replay** means all 14 Lab checks passed. Numerical differences between browsers can prevent an exact replay. When all structural checks and hashes agree and the maximum absolute numerical difference is at most `1e-12`, a nonexact replay opens **read-only**. Charts use the recorded values and the vector is reconstructed locally. Try the browser that created the file for forks. Incomplete, unsupported or materially different files produce an error.
+
 ## Local Observatory
 
 [Open Local Observatory](https://donaldtuttle.github.io/BlackBox-app/#observatory) to compare forecasts with the next ten ticks of a simulation. This mode reads Local Observatory files separately from R¹² traces.
@@ -70,7 +84,7 @@ BlackBox 0.8 uses the unmodified [qoft-calculus reference implementation](https:
 
 ## Rebuild and test
 
-`base.html` is the unmodified compiled release. Do not edit it by hand. `obs/` is the Observatory addition. Run the build from this directory.
+`base.html` is the unmodified compiled release. Do not edit it by hand. `obs/` contains the Observatory reader and mode bar. `v2/` contains the Lab reader and routing code. Run the build from this directory.
 
 ```text
 python3 build.py
@@ -85,5 +99,7 @@ python3 generate.py
 node test.cjs
 node r12.cjs
 ```
+
+The offline Lab bundle is generated from [three pinned State Dynamics sources](https://github.com/donaldtuttle/state-dynamics-engine/tree/69eb116660069f6871b41b13a868142f2297f794) and the local adapter. See [pack.mjs](./v2/pack.mjs) for the input hashes and original credits. State Dynamics Engine is copyright 2026 Donald Tuttle under [MPL 2.0](https://github.com/donaldtuttle/state-dynamics-engine/blob/69eb116660069f6871b41b13a868142f2297f794/LICENSE). [Origin and attribution](https://github.com/donaldtuttle/state-dynamics-engine/blob/69eb116660069f6871b41b13a868142f2297f794/NOTICE).
 
 See [REGRESSION.md](./REGRESSION.md) for the checks that were actually run.

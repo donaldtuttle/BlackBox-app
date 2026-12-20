@@ -1,0 +1,29 @@
+<style>
+#sdstart,#sderror{width:min(92%,760px);margin:0 auto;line-height:1.55}
+#sdstart{padding:clamp(30px,9vh,110px) 0 44px}
+#sdstart small{display:block;color:#e8d59a;font:12px/1.6 var(--font-mono,monospace);letter-spacing:.11em}
+#sdstart h1{font-size:clamp(26px,4.6vw,44px);letter-spacing:-.04em;line-height:1.1;font-weight:500;margin:12px 0 18px}
+#sdstart p{max-width:62ch;font-size:16px;color:#bfc0c6}
+#sdstart div{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 16px}
+#sdstart button{background:#16171b;color:#e8d59a;min-height:46px;border:1px solid #736848;border-radius:5px;font-weight:500;cursor:pointer;font-size:14px;padding:8px 17px}
+#sdstart #sdchoose{background:#e8d59a;color:#101010;border-color:#e8d59a}
+#sdstart button:hover{filter:brightness(1.15);border-color:#e8d59a}
+#sdstart :focus-visible{outline:2px solid #e8d59a;outline-offset:4px}
+#sdstart footer{margin-top:32px;padding:20px 0;border-top:1px solid #34353c;font-size:14px;color:#b1b4bb}
+#sdstart a{color:#e8d59a;text-decoration:underline;text-underline-offset:3px}
+#sderror{background:#291c16;margin-top:12px;padding:14px 16px;border-left:2px solid #e8d59a;color:#ffd3a8;font-size:15px}
+@media(max-width:480px){#sdstart button{flex:1 1 100%}}
+</style>
+<input id="sdfile" type="file" accept=".json,application/json" hidden>
+<div role="alert" id="sderror" hidden></div>
+<main id="sdstart">
+  <small>STATE DYNAMICS LAB · V2</small>
+  <h1>Replay a Lab session</h1>
+  <p>Open a trace to see how all twelve coordinates changed. Jump to a projection, then compare the same inputs with memory recall switched on or off.</p>
+  <div>
+    <button type="button" id="sdchoose">Open Lab JSON</button>
+    <button type="button" id="sddemo">Try 96-step demo</button>
+  </div>
+  <p>Or drop your v2 JSON here. Verification runs locally in this browser.</p>
+  <footer>Start a new run in <a target="_blank" rel="noopener noreferrer" href="https://donaldtuttle.github.io/state-dynamics-engine/simulator/">State Dynamics Lab ↗</a> and choose <strong>Inspect in BlackBox</strong>. For a QOSMOS R¹² file, use <strong>R¹² &amp; traces</strong>.</footer>
+</main>

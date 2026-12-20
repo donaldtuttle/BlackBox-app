@@ -1,4 +1,26 @@
-# BlackBox and Local Observatory regression checks
+# BlackBox regression checks
+
+## State Dynamics v2
+
+The generic trace reader previously showed zero for coherence and update magnitude and dropped all three projections from a synthetic 96-step Lab export. The v2 route handles the normal picker, file drops, the State Dynamics panel and the same-origin Lab handoff before generic import. Its replay uses the original Lab configuration, schedule, history and hash checks.
+
+Rebuild and test against a sibling checkout of State Dynamics Engine. The packer checks the three source hashes before stripping TypeScript. The browser test uses the built Lab and BlackBox locally, including a stub for the Lab's static font request. Use Node 24.24.0, Python 3, Playwright with Chromium and WebKit, and the locked Lab build dependencies.
+
+```sh
+node v2/pack.mjs ../state-dynamics-engine
+python3 build.py
+node v2/test.mjs ../state-dynamics-engine
+node v2/browser.cjs ../state-dynamics-engine/_site
+```
+
+- The default periodic example uses seed `0x51e1d`. Its first coherence is 0.567735615 and its first update magnitude is 0.181629989. Projection steps are 30, 66 and 74. Its final diagnostic hash is `e3da96f3`.
+- Recall off from the start first changes the state at step 13 and the projection history at 30. Switching to basin input after step 0 changes the state at 1 and the first projection at 16.
+- Tests include the previous supported engine pin, truncated event retention, missing optional event fields, pulses, disabled summaries, an empty session, malformed input and the demo. The original file stays byte-identical across review and comparison.
+- The exact replay check remains failed for low-order differences. Read-only inspection requires all other checks, identical structure, identical hashes and at most `1e-12` maximum absolute difference across the complete replay export. Forks require exact replay.
+- Browser checks cover both desktop and phone layouts, state and event jumps, bad-file errors, original and analysis downloads, selected-step handoff and return to the Lab. They use synthetic sessions only.
+- `base.html` and its compiled inline script remain byte-identical. The CSP permits only the two expected scripts. See the original integration checks below.
+
+## Local Observatory integration
 
 20 December 2026 · Integration against [BlackBox 0.8 at 7d805b7](https://github.com/donaldtuttle/BlackBox-app/commit/7d805b7eedab26c1531cf109b432f7ca5e486de1)
 
@@ -6,7 +28,7 @@
 
 ## What changed
 
-- A mode bar switches between R¹² & traces and Local Observatory. `#observatory` opens Observatory. Leaving the mode clears that hash.
+- The mode bar includes R¹² & traces, State Dynamics and Local Observatory. `#observatory` opens Observatory. Leaving the mode clears that hash.
 - Observatory uses the existing page tokens (`--color-bg`, `--color-accent`, `--color-warn`, `--color-info`, IBM Plex). The companion links and mode bar occupy separate rows above the player.
 - Opening Observatory pauses an R¹² or trace playback that is already running, and stops keyboard playback from crossing modes.
 - Production protocol pins are unchanged. A synthetic protocol ZIP is rejected before scoring.

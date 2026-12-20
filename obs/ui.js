@@ -12,23 +12,8 @@ function pauseHost(){
     Array.from(root.querySelectorAll('.r12-desk button')).find(b=>b.textContent.trim()==='Pause')
  btn?.click()
 }
-function mode(on){
- if(root.hidden===on)return
- if(on)pauseHost()
- root.hidden=on;$('').hidden=!on
- $('orig').setAttribute('aria-pressed',String(!on));$('mode').setAttribute('aria-pressed',String(on))
- if(on){
-  if(window===window.top&&location.hash!=='#observatory')history.replaceState(null,'','#observatory')
-  draw()
- }else{
-  disconnect()
-  if(window===window.top&&location.hash==='#observatory')history.replaceState(null,'',location.href.split('#')[0])
- }
-}
-$('orig').onclick=()=>mode(false);$('mode').onclick=()=>mode(true)
-window.addEventListener('hashchange',()=>mode(location.hash==='#observatory'))
 document.addEventListener('keydown',e=>{
- if(!root.hidden)return
+ if($('').hidden)return
  const tag=e.target?.tagName||''
  const field=tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA'
  if(!field&&rows.length){
@@ -177,4 +162,3 @@ function play(){
 $('play').onclick=()=>playTimer?pause():play()
 $('speed').onchange=()=>{if(playTimer){pause();play()}}
 window.addEventListener('resize',draw)
-mode(location.hash==='#observatory')
