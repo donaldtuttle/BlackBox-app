@@ -1,5 +1,7 @@
 name: Research Suite
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -18,7 +20,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: donaldtuttle/R12-app
-          ref: 3fe2b96d60485ffd536b4efadf3034339f922686
+          ref: 4c33c0ef38038c5afe1eb8cd94c7887081e5ce21
           path: R12-app
           persist-credentials: false
       - name: Check out BlackBox-app
@@ -30,14 +32,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: donaldtuttle/AI-Meter-app
-          ref: a2b7e8879b1d67d52bc9d55be6194364cb055324
+          ref: 0c4910e0c283c12c1ac7fa6db3eafcc59fc3c3d5
           path: AI-Meter-app
           persist-credentials: false
       - name: Check out state-dynamics-engine
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: donaldtuttle/state-dynamics-engine
-          ref: 8d907d18d03b3454172431f10e7050994970cf16
+          ref: 073a472cd6ebee22097e931007869982c84a1706
           path: state-dynamics-engine
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
@@ -48,6 +50,8 @@ jobs:
           (cd BlackBox-app && python3 build.py && git diff --exit-code -- index.html)
           python3 R12-app/tools/build-suite.py --meter AI-Meter-app --blackbox BlackBox-app
           python3 R12-app/tools/build-suite.py --meter AI-Meter-app --blackbox BlackBox-app --check
+      - name: Compare the simulator and both token adapters to pinned v1
+        run: node state-dynamics-engine/apps/simulator/batch/check-v1.cjs R12-app/index.html AI-Meter-app/index.html AI-Meter-app/recall.html
       - name: Build the reference Lab
         working-directory: state-dynamics-engine
         run: |
