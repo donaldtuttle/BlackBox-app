@@ -19,8 +19,19 @@ BlackBox processes your selected files locally. Save your work before leaving th
 
 An exact replay describes the original session. A fork is an experimental change to a running simulation. BlackBox distinguishes values from the recording from those reconstructed by replay.
 
+## Inspect AI Meter tokens
+
+Choose **Load** and open an R12-local or BlackBox-Meter JSON file. On a phone, choose **Scope**. The **Token Inspector** appears above the charts for recordings with token data.
+
+- Select a token in **Captured output** or move the replay cursor. **Next non-top** jumps to the next step where the selected token scored below the leader.
+- Each bar shows the model’s recorded probability for that next token given the actual preceding text. **Other** groups the unlisted probability. **Uncertainty** is one minus the highest probability. Quotes preserve spaces and show line breaks as `\n`.
+- **P_Conf** and **Coherence ρ** describe the R¹² observer. Neither tells you whether an answer is correct. Each alternative belongs to one step. Combining alternatives cannot recover a second response or private reasoning.
+- **Save token text** exports the captured output and ranked choices for the selected run. A capture limit can leave the last sentence incomplete. Audits and text exports can include sensitive content. Keep these files private.
+
+Meter replay is read-only. It makes no model calls. For multi-run R12-local files, use the run selector. The JSON audit saves the selected run. Keep the original file for the other runs.
+
 ## Offline use and reference
 
 To work offline, [download the HTML file](https://github.com/donaldtuttle/BlackBox-app/raw/refs/heads/main/index.html) and open it in a desktop browser. If the file opens as text, use **Download raw file** from [index.html](./index.html) and keep the .html extension.
 
-BlackBox 0.7 uses the unmodified [qoft-calculus reference implementation](https://github.com/donaldtuttle/qoft-calculus/tree/0f440d8d45ea078c61f2fe06ee0a6b9b0f2646bd) under [MPL 2.0](https://github.com/donaldtuttle/qoft-calculus/blob/0f440d8d45ea078c61f2fe06ee0a6b9b0f2646bd). The HTML includes the dependency notices.
+BlackBox 0.8 uses the unmodified [qoft-calculus reference implementation](https://github.com/donaldtuttle/qoft-calculus/tree/0f440d8d45ea078c61f2fe06ee0a6b9b0f2646bd) under [MPL 2.0](https://github.com/donaldtuttle/qoft-calculus/blob/0f440d8d45ea078c61f2fe06ee0a6b9b0f2646bd). The HTML includes the dependency notices.
