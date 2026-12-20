@@ -84,6 +84,9 @@ async function readLocal(file, forward, selected) {
       if (forward && selected === undefined && !raw.includes('state-dynamics-session/')) return forward()
       throw Error('Could not read Lab JSON. Choose a complete v2 export.')
     }
+    if (data?.schemaVersion === 'research-batch/v1') {
+      throw Error('This is a batch manifest. Open Batch in State Dynamics Lab or Recall comparison. For a private run, select the matching original file first. Then choose Load manifest.')
+    }
     if (forward && selected === undefined && !labShape(data)) return forward()
     const replay = SDV2.replay(data)
     showMode('state-dynamics')
