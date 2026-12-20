@@ -1,0 +1,15 @@
+process.on("uncaughtException",e=>{console.log(e.stack.slice(-550));process.exit(1)})
+const fs=require('fs'),assert=require('node:assert/strict')
+const orig=f=>fs.readFileSync(f,'utf8').match(/<script>(.*)/s)[1].split('</script>')[0]
+const src=orig('index.html')
+assert.equal(src,orig('base.html'))
+eval(src.split('var mo=document.getElementById')[0]+'globalThis.api={ei,ia,ra,ta}})();')
+;(async()=>{
+const e=api.ei({seed:'83',runId:'blackbox-demo'})
+e.stepMany(96)
+const obj=e.exportData(),str=JSON.stringify(obj)
+assert.equal(api.ra(str),api.ta)
+const parsed=await api.ia(new TextEncoder().encode(str),'synthetic-r12-demo.json')
+assert.equal(parsed.replay.classification,"EXACT REPLAY");assert.equal(parsed.replay.maxAbsError,0);assert.deepEqual(parsed.replay.discreteMismatches,[])
+assert.equal(obj.frames.length,96);assert(parsed.forksEnabled);console.log("R12",parsed.replay.classification,parsed.replay.maxAbsError,parsed.replay.discreteMismatches)
+})()
