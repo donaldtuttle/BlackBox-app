@@ -4,6 +4,12 @@
 
 Explore a simulation recording one step at a time. Compare a replay with the original, change an input or setting, and see where the two paths first diverge. BlackBox runs in your browser without an account or installation.
 
+**Companion apps**  ·  [R¹² Simulator](<https://donaldtuttle.github.io/R12-app/>)  ·  [AI Meter](<https://donaldtuttle.github.io/R12-app/meter/>)
+
+The app links open a separate tab. Your recording stays in BlackBox. To inspect an R¹² simulation, export its session JSON and choose **Load** here.
+
+[Open the complete suite in one tab](https://donaldtuttle.github.io/R12-app/suite.html) · [Original QOFT simulator](https://donaldtuttle.github.io/qoft-calculus/simulator/)
+
 ## Try the demo
 
 1. Choose **R¹² demo** to generate a 96-step example on your device.
@@ -13,7 +19,7 @@ Explore a simulation recording one step at a time. Compare a replay with the ori
 
 ## Use a recording
 
-Export a JSON session from the [QOSMOS R¹² Simulator](https://donaldtuttle.github.io/qoft-calculus/simulator/). In BlackBox, select **Load** and choose the file. BlackBox also reads Dynamics and Agent traces, CSV, JSON and JSONL.
+Export a JSON session from the [QOSMOS R¹² Simulator](https://donaldtuttle.github.io/R12-app/). In BlackBox, select **Load** and choose the file. BlackBox also reads Dynamics and Agent traces, CSV, JSON and JSONL.
 
 BlackBox processes your selected files locally. Save your work before leaving the page. **Original** returns the original session bytes. **Save input audit** preserves the file you opened. **Audit** creates a new snapshot that includes the original session. Keep sensitive audits private.
 
