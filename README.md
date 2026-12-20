@@ -1,21 +1,25 @@
 # BlackBox
 
-**[Open BlackBox in your browser](https://donaldtuttle.github.io/BlackBox-app/)**
+**[Open BlackBox](https://donaldtuttle.github.io/BlackBox-app/)** · [Open all three apps](https://donaldtuttle.github.io/R12-app/suite.html)
 
-Explore a simulation recording one step at a time. Compare a replay with the original, change an input or setting, and see where the two paths first diverge. BlackBox runs in your browser without an account or installation.
+## What it is
 
-**Companion apps**  ·  [R¹² Simulator](<https://donaldtuttle.github.io/R12-app/>)  ·  [AI Meter](<https://donaldtuttle.github.io/R12-app/meter/>)
+BlackBox lets you replay a recording one step at a time. With an R¹² simulation, you can pause at a step and try a different input. BlackBox keeps the original run alongside the changed version so you can compare them. It calls this split a *fork*.
 
-The app links open a separate tab. Your recording stays in BlackBox. To inspect an R¹² simulation, export its session JSON and choose **Load** here.
+## Why it matters
 
-[Open the complete suite in one tab](https://donaldtuttle.github.io/R12-app/suite.html) · [Original QOFT simulator](https://donaldtuttle.github.io/qoft-calculus/simulator/)
+Two runs can look similar at the end even if they took different paths. BlackBox lets you find the first time they chose different targets, then check whether they reached those targets at different times.
 
-## Try the demo
+## Quick start
 
-1. Choose **R¹² demo** to generate a 96-step example on your device.
-2. At step 0, choose **Fork** and **Fork at step 0**. Change **Stimulus after the fork** to **basin**.
-3. Under **First divergence**, select **basin selection**. At step 15 the baseline chooses basin 4 and the branch chooses basin 3.
-4. Choose **Audit** to save your experiment. To reopen it, return to **Native**, select **Load**, and choose the saved file.
+1. Open BlackBox and choose **R¹² demo**. You’ll get a 96-step example without needing a file.
+2. At step 0, choose **Fork** and **Fork at step 0**. Set **Stimulus after the fork** to **basin**.
+3. Under **First divergence**, select **basin selection**. A basin is a target the simulation can move toward. At **step 15**, the original run chooses target 4 and the changed run chooses target 3.
+4. Choose **Audit** to save both paths. To reopen them, choose **Native**, then **Load** and select the saved file.
+
+To inspect a recorded AI response, open a Meter recording and try **Next non-top**. It jumps to a moment when the model picked a piece of text that ranked below its first choice.
+
+**Explore the guides** · [R¹² Simulator](https://github.com/donaldtuttle/R12-app#readme) · [BlackBox](https://github.com/donaldtuttle/BlackBox-app#readme) · [AI Meter](https://github.com/donaldtuttle/R12-app/tree/main/meter#readme)
 
 ## Use a recording
 
