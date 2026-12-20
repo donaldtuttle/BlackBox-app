@@ -33,7 +33,21 @@ const zip=n=>new Blob([fs.readFileSync('fixtures/L3-VAL-0'+n+'.zip')])
    }
   }
  }
- assert.equal(prod.ledger(read('fixtures/synthetic-ledger.csv')).done.length,196)
+ const csv=read('fixtures/synthetic-ledger.csv')
+ assert.equal(prod.ledger(csv).done.length,196)
+ assert.equal(prod.ledger(csv.replace('0.45,0,','0.45,,')).rows[0].events,null)
+ assert.throws(()=>prod.ledger(csv.replace('0,10,0.45',',10,0.45')),/Expected/)
+ const full=await demo.unzip(zip('1-SYNTHETIC-full'))
+ const missing=await demo.parse({...full,get:n=>n==='results/braid_seed0.csv'
+    ?full.get(n).replace('True,0.33,0.17,False',',0.33,0.17,'):full.get(n)})
+ assert.equal(missing.rows[0].stability,null)
+ assert.equal(missing.rows[0].trigger,null)
+ assert.equal(missing.rows[1].trigger,false)
+ assert.equal(missing.rows[1].stability,true)
+ const withBadStatus={...full,get:n=>n==='manifest.json'
+    ?JSON.stringify({...JSON.parse(full.get(n)),controls_passed:false}):full.get(n)}
+ await assert.rejects(demo.parse(withBadStatus),/Contradictory pass/)
+ assert.match(read('index.html'),/connect-src 'none'/)
  await assert.rejects(demo.unzip(zip('2-SYNTHETIC-corrupt')),/checksum/)
  await assert.rejects(demo.unzip(zip('1-SYNTHETIC-full').slice(0,-2)))
  console.log('PASS • CSP, CSV, archive checks, protocol separation, growing logs and incomplete writes')

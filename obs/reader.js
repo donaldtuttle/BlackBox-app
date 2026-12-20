@@ -60,9 +60,9 @@ const OBS=(()=>{
      if(ch==='"'){
        if(quoted&&s[i+1]==='"'){buf+='"';i++}else quoted=!quoted
      }else if(!quoted&&(ch===','||ch==='\n')){
-       row.push(buf);buf=''
+       ok(row.length<512,'Too many CSV columns');row.push(buf);buf=''
        if(ch==='\n'){
-         if(row.length>1)rows.push(row)
+         if(row.length>1){ok(rows.length<4097,'Too many CSV rows');rows.push(row)}
          row=[]
        }
      }else if(quoted||ch!=='\r')buf+=ch
@@ -78,7 +78,11 @@ const OBS=(()=>{
    return s.split(/\r?\n/).filter(Boolean).map(l=>JSON.parse(l))
  }
  const versions={'L3-VAL-01':'6b7d488f19f77a0c96b6d051a3da1b1965fd8b87c7dab6f537cb24e3cb32b72c','L3-VAL-02':'c2366afae15c679d0ce50c96e7c55ca296b8f9b81a7a317c46ced246f99b6c58'}
- const num=x=>x==null||x===''||!Number.isFinite(+x)?null:+x
+ function num(x){
+   if(typeof x!=='number'&&(typeof x!=='string'||x.trim()===''))return null
+   return Number.isFinite(+x)?+x:null
+ }
+ const flag=x=>x==='True'?true:x==='False'?false:null
  const key=r=>r.seed+'/'+r.tick
  function valid(a){
    return a&&states.includes(a.regime)&&['yes','no'].includes(a.collapse_next10)&&typeof a.confidence==='number'&&a.confidence>=0&&a.confidence<=1
@@ -101,45 +105,45 @@ const OBS=(()=>{
      }
      ok(frames.size===196,'Waiting for complete observations')
    }else for(const s of p.seeds)for(const o of csv(get('results/braid_seed'+s+'.csv'))){
-     frames.set(key(o),{drift:o.drift_t,reflex:o.reflex_conf_t,stable:o.stable_t==='True',gamma_mag:o.gamma_mag_t,entropy:o.entropy_t,collapse_triggered:o.collapse_triggered_t==='True'})
+     frames.set(key(o),{drift:o.drift_t,reflex:o.reflex_conf_t,stable:flag(o.stable_t),gamma_mag:o.gamma_mag_t,entropy:o.entropy_t,collapse_triggered:flag(o.collapse_triggered_t)})
    }
    let validCalls=0
    const windows=plan.map((r,i)=>{
      const t=+r.tick,seed=+r.seed,order=v2?['ABD','BDA','DAB','ADB','DBA','BAD'][i%6]:(Math.floor(i/49)+i%49)%2?'BA':'AB'
-     ok(seed===p.seeds[Math.floor(i/49)]&&t===i%49*10+10&&r.order===order&&+r.future_count===10&&+r.future_end===t+10&&states.includes(r.gt_regime)&&num(r.rho_t)!==null,'Window or order mismatch')
+     ok(num(r.seed)!==null&&seed===p.seeds[Math.floor(i/49)]&&t===i%49*10+10&&r.order===order&&+r.future_count===10&&+r.future_end===t+10&&states.includes(r.gt_regime)&&num(r.rho_t)!==null,'Window or order mismatch')
      const f=frames.get(key(r))
-     if(v2)ok(f&&Math.abs(f.rho-r.rho_t)<.000051,'Observation mismatch')
+     if(v2)ok(f&&num(f.rho)!==null&&Math.abs(f.rho-r.rho_t)<.000051,'Observation mismatch')
      const high=+r.rho_t>=.82
      ok(r.threshold_else_converging===(high?'collapsing':'converging')&&r.threshold_else_drifting===(high?'collapsing':'drifting'))
      const preds={},errors=[]
      for(let n=0;n<width;n++){
        const j=i*width+n, q=calls[j],s=order[n]
        if(!q)continue
-       ok(q.phase==='scored'&&q.call===j+1&&q.tick===t&&q.seed===seed&&q.observer===s&&q.order===order&&q.prompt_sha256===r['prompt_'+s+'_sha256'],'Call order or prompt mismatch')
-       if(q.error||!q.schema_valid||q.finish_reason!=='stop'){
+       ok(q.phase==='scored'&&q.call===j+1&&q.tick===t&&q.seed===seed&&q.observer===s&&q.order===order&&/^[a-f0-9]{64}$/.test(q.prompt_sha256)&&q.prompt_sha256===r['prompt_'+s+'_sha256'],'Call order or prompt mismatch')
+       if(q.error||q.schema_valid!==true||q.finish_reason!=='stop'){
          errors.push('Seed '+seed+' · tick '+t+' · call '+q.call+' · '+s+' · '+(q.finish_reason==='length'?'token limit':q.error||'invalid output'))
          preds[s]={error:true,q};continue
        }
        const a=JSON.parse(q.final_answer)
-       ok(q.model===p.model&&valid(a)&&q.structured,'Invalid model record')
+       ok(q.model===p.model&&valid(a)&&q.structured===true,'Invalid model record')
        preds[s]={label:a.regime,confidence:a.confidence,binary:a.collapse_next10,q}
        validCalls++
      }
      if(v2){ok(states.includes(r.C));preds.C={label:r.C,binary:r.C_binary}}
      for(const [k,v] of [['conv',r.threshold_else_converging],['drift',r.threshold_else_drifting]])preds[k]={label:v,binary:r.threshold}
-     return {seed,t,rho:+r.rho_t,drift:num(f?.drift),reflex:num(f?.reflex),stability:f?.stable,trigger:f?.collapse_triggered,gamma:num(f?.gamma_mag),entropy:num(f?.entropy),target:r.gt_regime,events:+r.events,preds,errors,complete:tags.every(s=>!!preds[s]?.label),order}
+     return {seed,t,rho:+r.rho_t,drift:num(f?.drift),reflex:num(f?.reflex),stability:f?.stable,trigger:f?.collapse_triggered,gamma:num(f?.gamma_mag),entropy:num(f?.entropy),target:r.gt_regime,events:num(r.events),preds,errors,complete:tags.every(s=>!!preds[s]?.label),order}
    })
    const rows=windows.slice(0,Math.ceil(calls.length/width)),done=rows.filter(r=>r.complete)
    if(!live){
      ok(m.scored_calls===calls.length,'Call count mismatch')
-     if(m.status==='ENGINEERING_PASS')ok(done.length===196&&m.controls_passed&&validCalls===calls.length,'Contradictory pass status')
+     if(m.status==='ENGINEERING_PASS')ok(done.length===196&&m.controls_passed===true&&validCalls===calls.length,'Contradictory pass status')
      const final=get(v2?'all-conditions.csv':'all-pairs.csv')
      if(m.status==='ENGINEERING_PASS')ok(final,'Missing final CSV')
      const compare=csv(final)
      if(final)ok(compare.length===196)
      for(const [i,r] of compare.entries()){
        const w=rows[i]
-       ok(key(r)===w.seed+'/'+w.t&&r.gt_regime===w.target&&tags.every(k=>r[k]===(w.preds[k]?.label||''))&&(!v2||r.C===w.preds.C.label),'Result CSV disagrees with log')
+       ok(w&&key(r)===w.seed+'/'+w.t&&r.gt_regime===w.target&&tags.every(k=>r[k]===(w.preds[k]?.label||''))&&(!v2||r.C===w.preds.C.label),'Result CSV disagrees with log')
      }
    }
    return {id:m.run_id,version:p.id,v2,seeds:p.seeds,model:p.model,status:m.status,live,rows,done,tags,total:196*width,calls:calls.length,validCalls,checks:src.count,errors:rows.flatMap(r=>r.errors),primary:m.primary_B_minus_A}
@@ -185,10 +189,10 @@ const OBS=(()=>{
  function ledger(s){
    const seeds=[0,1,14,22],rows=csv(s).map((r,i)=>{
      const rho=num(r.rho_t),t=+r.tick,seed=+r.seed
-     ok(rho!==null&&seed===seeds[Math.floor(i/49)]&&t===10*(i%49+1)&&states.includes(r.gt_regime)&&['yes','no'].includes(r.A_binary)&&['yes','no'].includes(r.B_binary),'Expected a VAL-01 scoring ledger')
+     ok(rho!==null&&num(r.seed)!==null&&seed===seeds[Math.floor(i/49)]&&t===10*(i%49+1)&&states.includes(r.gt_regime)&&['yes','no'].includes(r.A_binary)&&['yes','no'].includes(r.B_binary),'Expected a VAL-01 scoring ledger')
      const preds={A:{label:r.A,binary:r.A_binary},B:{label:r.B,binary:r.B_binary},conv:{label:r.threshold_else_converging,binary:r.threshold},drift:{label:r.threshold_else_drifting,binary:r.threshold}}
      ok(Object.values(preds).every(p=>states.includes(p.label)&&['yes','no'].includes(p.binary)))
-     return {seed,t,rho,preds,errors:[],complete:true,target:r.gt_regime,events:+r.events}
+     return {seed,t,rho,preds,errors:[],complete:true,target:r.gt_regime,events:num(r.events)}
    })
    ok(rows.length===196,'Expected 196 VAL-01 ledger rows')
    return {id:'L3-VAL-01 / CSV ledger',ledger:true,status:'Ledger only · unverified source',rows,done:rows,seeds,tags:['A','B'],errors:[]}

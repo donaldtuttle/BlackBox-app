@@ -7,7 +7,10 @@ function disconnect(){
  if(d?.live)say('Disconnected · last snapshot retained')
 }
 function pauseHost(){
- for(const btn of root.querySelectorAll('button[aria-label="Pause"]'))btn.click()
+ // Native R¹² uses a text button. The trace player uses an accessible label.
+ const btn=root.querySelector('button[aria-label="Pause"]') ||
+    Array.from(root.querySelectorAll('.r12-desk button')).find(b=>b.textContent.trim()==='Pause')
+ btn?.click()
 }
 function mode(on){
  if(root.hidden===on)return
@@ -15,11 +18,11 @@ function mode(on){
  root.hidden=on;$('').hidden=!on
  $('orig').setAttribute('aria-pressed',String(!on));$('mode').setAttribute('aria-pressed',String(on))
  if(on){
-  if(location.hash!=='#observatory')history.replaceState(null,'','#observatory')
+  if(window===window.top&&location.hash!=='#observatory')history.replaceState(null,'','#observatory')
   draw()
  }else{
-  pause()
-  if(location.hash==='#observatory')history.replaceState(null,'',location.pathname+location.search)
+  disconnect()
+  if(window===window.top&&location.hash==='#observatory')history.replaceState(null,'',location.href.split('#')[0])
  }
 }
 $('orig').onclick=()=>mode(false);$('mode').onclick=()=>mode(true)
@@ -91,7 +94,7 @@ function render(){
  draw()
  strip('values',[['Tick',r.t],['ρ',fmt(r.rho,4)],['Drift',fmt(r.drift,4)],['|Γ|',fmt(r.gamma)],['Entropy',fmt(r.entropy)],['P_Conf',fmt(r.reflex)],['Stable',fmt(r.stability)],['Triggered',fmt(r.trigger)]])
  $('tick').textContent='Seed '+r.seed+'  /  Tick '+r.t+(r.order?'  ·  '+r.order:'')
- $('truth').textContent=r.complete?'Next 10 ticks · '+r.target+' · '+r.events+' collapse events':'Incomplete window · excluded from scores'
+ $('truth').textContent=r.complete?'Next 10 ticks · '+r.target+' · '+fmt(r.events,0)+' collapse events':'Incomplete window · excluded from scores'
  const subset=$('subset').value,scored=rows.filter(a=>subset==='nc'?a.target!=='collapsing':subset==='fresh'?a.seed!==0:true)
  const names=d.v2?{A:'A · Current',B:'B · History',C:'C · Persistence',D:'D · History + rule'}:{A:'Observer A',B:'Observer B'}
  $('table').replaceChildren()
