@@ -27,7 +27,7 @@ To inspect a recorded AI response, open a Meter recording and try **Next non-top
 
 [Open Local Observatory](https://donaldtuttle.github.io/BlackBox-app/#observatory) to compare forecasts with the next ten ticks of a simulation. This mode reads Local Observatory files separately from R¹² traces.
 
-1. Choose **Open ZIP or CSV**. Use an original L3-VAL-01 or L3-VAL-02 results ZIP, or a VAL-01 scoring CSV. To try it without a model, [download the synthetic ledger](https://github.com/donaldtuttle/BlackBox-app/raw/refs/heads/main/fixtures/synthetic-ledger.csv).
+1. Choose **Open ZIP or CSV**. Use an original L3-VAL-01 or L3-VAL-02 results ZIP, or a VAL-01 scoring CSV. To try it without a model, open the [synthetic ledger](https://github.com/donaldtuttle/BlackBox-app/blob/main/fixtures/synthetic-ledger.csv) and choose **Download raw file** in the GitHub file toolbar.
 2. Select a seed and use the arrow keys to move one forecast at a time. Look for a check mark beside each correct regime prediction. In the sample, choose **All complete** to see Observer A score 98 of 196 on invented data.
 3. Choose **R¹² & traces** to return. Switching modes pauses playback and stops folder monitoring.
 
