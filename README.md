@@ -23,6 +23,12 @@ To inspect a recorded AI response, open a Meter recording and try **Next non-top
 
 **Explore the guides** · [R¹² Simulator](https://github.com/donaldtuttle/R12-app#readme) · [BlackBox](https://github.com/donaldtuttle/BlackBox-app#readme) · [AI Meter](https://github.com/donaldtuttle/R12-app/tree/main/meter#readme)
 
+## Open your experiment in R¹²
+
+In BlackBox, choose **Open R¹² app** on a native simulation. The simulator opens at the selected step with the full run available on the timeline. The suite asks before replacing an existing simulator view. Standalone BlackBox opens a new tab.
+
+An active fork opens as a read-only replay. Choose **Open original run** to work with the original simulation at the same step. Use **Audit** in BlackBox to save both paths. The companion links are for navigation. **New R¹² simulation** starts a fresh example when viewing other recording types.
+
 ## Use a recording
 
 Export a JSON session from the [QOSMOS R¹² Simulator](https://donaldtuttle.github.io/R12-app/). In BlackBox, select **Load** and choose the file. BlackBox also reads Dynamics and Agent traces, CSV, JSON and JSONL.
