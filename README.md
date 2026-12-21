@@ -65,6 +65,8 @@ BlackBox processes your selected files locally. Save your work before leaving th
 
 An exact replay describes the original session. A fork is an experimental change to a running simulation. BlackBox distinguishes values from the recording from those reconstructed by replay.
 
+**Interpreting a replay.** Seeing two paths diverge shows that recall changed the simulation. The [R¹² memory studies](https://github.com/donaldtuttle/R12-app/tree/main/docs/memory-forecast) separately tested prediction and retrieval. In an [exploratory analysis of saved MF-6 states](https://github.com/donaldtuttle/R12-app/tree/main/docs/memory-forecast/exploratory), all 26 summaries remained available, yet the lookup often chose recent background. The analysis used synthetic R¹² v1 states offline. No personal recording is needed to read the results.
+
 ## Audit and replay
 
 Matching state hashes alone cannot establish exact replay. R¹² v1 and [State Dynamics v2](https://github.com/donaldtuttle/state-dynamics-engine/blob/main/docs/TRACE_FORMAT.md#state-hash) use `toFixed(6)` to format the 12 latent coordinates, coherence and either `fluxEnergy` (v1) or `inputStrength` (v2) for each 32-bit FNV-1a state hash. Small numerical differences can disappear in that formatting.
